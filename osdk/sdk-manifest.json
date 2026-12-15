@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-464-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4649",
+  "ontologySha256": "6b2650b4e99494f7be7f243a4f450468bca7814360c3e3005c001d74edc634c9",
+  "ontologyMetadataSha256": "93b1e80b442edcd485e39b648764a2a9b4198a0cd685cea8a79a827f3ca9eb4c",
+  "sdkTreeSha256": "e28d34c59c6da7ba23e8034860abcd7df73e28c75be77ab95b0c076ec3fea930",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "318898b7e5cb5e8114473233ff802eaf428fc4c0b2962d8f462151fafab4651d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "835e321b08c1224bb30f694c185f9adf05c8a396727c49db713127cb867f3b0e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ac697ef694ca2a50b172c98c0b0dbddf8d8dbd13d0fa0e1f38944c42d423c662"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchShipment.ts",
+      "sha256": "7b8adfa5208a091c0ec682c3db7cd3ba2135b11dbde9927e2215e3b140857b05"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeHouseholdOrder.ts",
+      "sha256": "ce54b7c985389c16633e45c585cf94679a3bfd0535a85476b7f826211b65b3c3"
+    },
+    {
+      "path": "sdk/ontology/actions/issueGovernorVerdict.ts",
+      "sha256": "482d0cad4bbd21bfe807d227cfee336802205d4fca995c9271a5a61bd764afaa"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCounterparty.ts",
+      "sha256": "5c95fe6d45ef42b63fa52f9d39273b3ae58284e77ac9c9e4b4ace9a6117e54dd"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoice.ts",
+      "sha256": "95a0742ee6337fc1496bc392944260999065ffe045e30da30236240feda65cbc"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyProductSafety.ts",
+      "sha256": "d56b5ee1d1255db09de5c72c6259f21e956131db7bc8659585fce7f0f66cb99a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b433bf85920aa9571ceac5cd27dfe49f7fe8cfb24d905b9946597e986c88cbae"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "843060670d7afd7932b9e805299ec0943c23f738fb9a5a149b0bf2b15589c4b9"
+    },
+    {
+      "path": "sdk/ontology/objects/CounterpartyRegistry.ts",
+      "sha256": "674c7271da672abc8d708e2991f716ea0b9223005eed8c2ad0d6c72bc99a6dcf"
+    },
+    {
+      "path": "sdk/ontology/objects/DispatchShipment.ts",
+      "sha256": "222003a94ac0757621ba568724fa0bea1ccbb04f1ea0eeba9ce6ff42b87772ad"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorVerdict.ts",
+      "sha256": "f60b3515d28d55ba05eee7ef271862ef14c148853142fc5f9c66df8a38810f5e"
+    },
+    {
+      "path": "sdk/ontology/objects/HouseholdOrder.ts",
+      "sha256": "a1ac9d05deaff1b76b18fc249ae2bcc3fc8823da4d49214e5d36e172791547eb"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "6c002e5b1e699c90c6d70334d13ab016df5751f37cbc71666de1a91644bf66dc"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductSafetyRecord.ts",
+      "sha256": "5fb47a334e581e23868e2e838b1bf81fe7a4a2e68ac165cc2e3154b21c6d61ba"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4649
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.householdgoodswholesale.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4649")
+  (:iri-base "https://itonami.cloud/ns/household-goods-wholesale#")
+
+  (class :household-goods-wholesale/HouseholdOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:household-goods-wholesale/DomainGovernedArtifact])
+    (:primary-key :household-goods-wholesale/entityId)
+    (:required [:household-goods-wholesale/entityId :household-goods-wholesale/orderNumber :household-goods-wholesale/orderDate :household-goods-wholesale/totalAmount :household-goods-wholesale/isUrgent :household-goods-wholesale/lineItemCount])
+    (:invariant "An order must pass counterparty screening and product safety verification before dispatch is permitted.")
+    (:meaning "governor"))
+
+  (class :household-goods-wholesale/CounterpartyRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:household-goods-wholesale/DomainGovernedArtifact])
+    (:primary-key :household-goods-wholesale/entityId)
+    (:required [:household-goods-wholesale/entityId :household-goods-wholesale/registryId :household-goods-wholesale/legalName :household-goods-wholesale/jurisdictionCode :household-goods-wholesale/creditScore :household-goods-wholesale/sanctionsCleared :household-goods-wholesale/lastScreenedAt])
+    (:invariant "A counterparty must have sanctionsCleared=true and creditScore above threshold before any order is accepted.")
+    (:meaning "validator"))
+
+  (class :household-goods-wholesale/ProductSafetyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:household-goods-wholesale/DomainGovernedArtifact])
+    (:primary-key :household-goods-wholesale/entityId)
+    (:required [:household-goods-wholesale/entityId :household-goods-wholesale/productSku :household-goods-wholesale/safetyCertified :household-goods-wholesale/isChildProduct :household-goods-wholesale/activeRecallFlag :household-goods-wholesale/certificationExpiry :household-goods-wholesale/recallCount])
+    (:invariant "No shipment may be dispatched for a product with activeRecallFlag=true or expired certification.")
+    (:meaning "validator"))
+
+  (class :household-goods-wholesale/DispatchShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:household-goods-wholesale/DomainGovernedArtifact])
+    (:primary-key :household-goods-wholesale/entityId)
+    (:required [:household-goods-wholesale/entityId :household-goods-wholesale/shipmentId :household-goods-wholesale/dispatchDate :household-goods-wholesale/estimatedDeliveryDate :household-goods-wholesale/weightKg :household-goods-wholesale/isDelivered])
+    (:invariant "An invoice cannot be marked settled unless amountDue equals zero and all linked orders are delivered.")
+    (:meaning "ledger"))
+
+  (class :household-goods-wholesale/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:household-goods-wholesale/DomainGovernedArtifact])
+    (:primary-key :household-goods-wholesale/entityId)
+    (:required [:household-goods-wholesale/entityId :household-goods-wholesale/invoiceNumber :household-goods-wholesale/issuedAt :household-goods-wholesale/amountDue :household-goods-wholesale/isSettled :household-goods-wholesale/daysOverdue])
+    (:invariant "Every governor verdict must be immutable once issued and linked to the evidence snapshot at evaluation time.")
+    (:meaning "audit"))
+
+  (class :household-goods-wholesale/GovernorVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:household-goods-wholesale/DomainGovernedArtifact])
+    (:primary-key :household-goods-wholesale/entityId)
+    (:required [:household-goods-wholesale/entityId :household-goods-wholesale/verdictId :household-goods-wholesale/decision :household-goods-wholesale/rationale :household-goods-wholesale/evaluatedAt :household-goods-wholesale/riskScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A decision record produced by the Consumer Product Safety Governor for a counterparty or product, capturing pass/fail status and reasoning."))
+
+  (relation :household-goods-wholesale/orderHasCounterparty
+    (:from :household-goods-wholesale/HouseholdOrder)
+    (:to :household-goods-wholesale/CounterpartyRegistry)
+    (:foreign-key :household-goods-wholesale/entityId))
+
+  (relation :household-goods-wholesale/orderContainsProduct
+    (:from :household-goods-wholesale/HouseholdOrder)
+    (:to :household-goods-wholesale/ProductSafetyRecord)
+    (:foreign-key :household-goods-wholesale/entityId))
+
+  (relation :household-goods-wholesale/orderDispatchedAs
+    (:from :household-goods-wholesale/HouseholdOrder)
+    (:to :household-goods-wholesale/DispatchShipment)
+    (:foreign-key :household-goods-wholesale/entityId))
+
+  (relation :household-goods-wholesale/orderSettledBy
+    (:from :household-goods-wholesale/HouseholdOrder)
+    (:to :household-goods-wholesale/InvoiceSettlement)
+    (:foreign-key :household-goods-wholesale/entityId))
+
+  (relation :household-goods-wholesale/productGovernedBy
+    (:from :household-goods-wholesale/ProductSafetyRecord)
+    (:to :household-goods-wholesale/GovernorVerdict)
+    (:foreign-key :household-goods-wholesale/entityId))
+
+  (action :household-goods-wholesale/intake-household-order
+    (:target :household-goods-wholesale/HouseholdOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new household order record from incoming purchase request data."))
+
+  (action :household-goods-wholesale/screen-counterparty
+    (:target :household-goods-wholesale/CounterpartyRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger sanctions and credit screening for a counterparty and update clearance status."))
+
+  (action :household-goods-wholesale/verify-product-safety
+    (:target :household-goods-wholesale/ProductSafetyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run consumer-product-safety checks including recall lookup and certification validation."))
+
+  (action :household-goods-wholesale/dispatch-shipment
+    (:target :household-goods-wholesale/DispatchShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and dispatch a physical shipment for an approved order."))
+
+  (action :household-goods-wholesale/settle-invoice
+    (:target :household-goods-wholesale/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an invoice as settled and record payment details."))
+
+  (action :household-goods-wholesale/issue-governor-verdict
+    (:target :household-goods-wholesale/GovernorVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a governor decision for a product or counterparty based on accumulated evidence."))
+
+)
