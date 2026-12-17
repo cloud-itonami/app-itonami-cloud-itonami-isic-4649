@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HouseholdOrder } from './HouseholdOrder.js';
-import type { GovernorVerdict } from './GovernorVerdict.js';
+import type { Isic4649ConceptNode } from './Isic4649ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductSafetyRecord {
+export namespace Isic4649CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeRecallFlag'
-    | 'certificationExpiry'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isChildProduct'
-    | 'productSku'
-    | 'recallCount'
-    | 'safetyCertified'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orders: $SingleLinkAccessor<HouseholdOrder>;
-    readonly verdict: GovernorVerdict.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4649ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveRecallFlag'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeRecallFlag: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationExpiry'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationExpiry: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,15 @@ export namespace ProductSafetyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace ProductSafetyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsChildProduct'
+     *   display name: 'MappingRelation'
      */
-    readonly isChildProduct: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductSku'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly productSku: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecallCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recallCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyCertified'
+     *   display name: 'TargetConceptCode'
      */
-    readonly safetyCertified: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ProductSafetyRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductSafetyRecord, ProductSafetyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4649CrosswalkEdge, Isic4649CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductSafetyRecord.Props = keyof ProductSafetyRecord.Props,
-  > = $Osdk.Instance<ProductSafetyRecord, OPTIONS, K>;
+    K extends keyof Isic4649CrosswalkEdge.Props = keyof Isic4649CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4649CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductSafetyRecord.Props = keyof ProductSafetyRecord.Props,
+    K extends keyof Isic4649CrosswalkEdge.Props = keyof Isic4649CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductSafetyRecord extends $ObjectTypeDefinition {
+export interface Isic4649CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductSafetyRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4649CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductSafetyRecord.ObjectSet;
-    props: ProductSafetyRecord.Props;
-    linksType: ProductSafetyRecord.Links;
-    strictProps: ProductSafetyRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductSafetyRecord';
-    description: "Consumer-product-safety verification record for a household goods item, including recall status, certification, and children's-product compliance.";
-    displayName: 'Product Safety Record';
+    objectSet: Isic4649CrosswalkEdge.ObjectSet;
+    props: Isic4649CrosswalkEdge.Props;
+    linksType: Isic4649CrosswalkEdge.Links;
+    strictProps: Isic4649CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4649CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4649 concepts to external registries.';
+    displayName: 'ISIC-4649 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface ProductSafetyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orders: $ObjectMetadata.Link<HouseholdOrder, false>;
-      verdict: $ObjectMetadata.Link<GovernorVerdict, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4649ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveRecallFlag'
+       *   display name: 'CanonicalTargetId'
        */
-      activeRecallFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationExpiry'
+       *   display name: 'ConceptNodeId'
        */
-      certificationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +193,15 @@ export interface ProductSafetyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface ProductSafetyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsChildProduct'
+       *   display name: 'MappingRelation'
        */
-      isChildProduct: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductSku'
+       *   display name: 'OntologyVerificationState'
        */
-      productSku: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecallCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      recallCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyCertified'
+       *   display name: 'TargetConceptCode'
        */
-      safetyCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ProductSafetyRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductSafetyRecord';
+    rid: 'ri.Isic4649CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductSafetyRecord = {
+export const Isic4649CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductSafetyRecord',
+  apiName: 'Isic4649CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductSafetyRecord',
+    rid: 'ri.Isic4649CrosswalkEdge',
   },
-} satisfies ProductSafetyRecord & { internalDoNotUseMetadata: { rid: string } } as ProductSafetyRecord;
+} satisfies Isic4649CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4649CrosswalkEdge;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HouseholdOrder } from './HouseholdOrder.js';
+import type { Isic4649SchemeEntry } from './Isic4649SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CounterpartyRegistry {
+export namespace Isic4649Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creditScore'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'lastScreenedAt'
-    | 'legalName'
-    | 'registryId'
-    | 'sanctionsCleared'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly orders: $SingleLinkAccessor<HouseholdOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4649SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace CounterpartyRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'CreditScore'
-     */
-    readonly creditScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace CounterpartyRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastScreenedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastScreenedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryId'
+     *   display name: 'RootCid'
      */
-    readonly registryId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SanctionsCleared'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sanctionsCleared: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace CounterpartyRegistry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CounterpartyRegistry, CounterpartyRegistry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4649Receipt, Isic4649Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CounterpartyRegistry.Props = keyof CounterpartyRegistry.Props,
-  > = $Osdk.Instance<CounterpartyRegistry, OPTIONS, K>;
+    K extends keyof Isic4649Receipt.Props = keyof Isic4649Receipt.Props,
+  > = $Osdk.Instance<Isic4649Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CounterpartyRegistry.Props = keyof CounterpartyRegistry.Props,
+    K extends keyof Isic4649Receipt.Props = keyof Isic4649Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CounterpartyRegistry extends $ObjectTypeDefinition {
+export interface Isic4649Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CounterpartyRegistry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4649Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CounterpartyRegistry.ObjectSet;
-    props: CounterpartyRegistry.Props;
-    linksType: CounterpartyRegistry.Links;
-    strictProps: CounterpartyRegistry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CounterpartyRegistry';
-    description: 'A registered trading counterparty (buyer or seller) with associated credit, sanctions, and regulatory standing data.';
-    displayName: 'Counterparty Registry';
+    objectSet: Isic4649Receipt.ObjectSet;
+    props: Isic4649Receipt.Props;
+    linksType: Isic4649Receipt.Links;
+    strictProps: Isic4649Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4649Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4649.';
+    displayName: 'ISIC-4649 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface CounterpartyRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orders: $ObjectMetadata.Link<HouseholdOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4649SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface CounterpartyRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreditScore'
-       */
-      creditScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface CounterpartyRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastScreenedAt'
+       *   display name: 'ReceiptId'
        */
-      lastScreenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryId'
+       *   display name: 'RootCid'
        */
-      registryId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SanctionsCleared'
+       *   display name: 'SchemeEntryId'
        */
-      sanctionsCleared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface CounterpartyRegistry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CounterpartyRegistry';
+    rid: 'ri.Isic4649Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CounterpartyRegistry = {
+export const Isic4649Receipt = {
   type: 'object',
-  apiName: 'CounterpartyRegistry',
+  apiName: 'Isic4649Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CounterpartyRegistry',
+    rid: 'ri.Isic4649Receipt',
   },
-} satisfies CounterpartyRegistry & { internalDoNotUseMetadata: { rid: string } } as CounterpartyRegistry;
+} satisfies Isic4649Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4649Receipt;
